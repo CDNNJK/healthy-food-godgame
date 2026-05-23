@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#66c36a" />
+  <meta name="description" content="Детское обучающее веб-приложение по здоровому питанию: игра, миссии, азбука здоровья, прогресс и кабинет учителя." />
+  <title>Супер-тарелка — игра о здоровом питании</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-decoration" aria-hidden="true">
+    <span class="blob blob-one"></span>
+    <span class="blob blob-two"></span>
+    <span class="blob blob-three"></span>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Открыть меню">☰</button>
+      <button class="brand" onclick="showScreen('screenHome')" aria-label="На главный экран">
+        <span class="brand-icon">🥗</span>
+        <span>
+          <strong>Супер-тарелка</strong>
+          <small>учимся питаться с пользой</small>
+        </span>
+      </button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Основное меню">
+        <button onclick="showScreen('screenHome')">Главная</button>
+        <button onclick="showScreen('screenLevels')">Игра</button>
+        <button onclick="showScreen('screenTheory')">Теория</button>
+        <button onclick="showScreen('screenAlphabet')">Азбука</button>
+        <button onclick="showScreen('screenProgress')">Прогресс</button>
+        <button onclick="openTeacherPanel()">Учителю</button>
+      </nav>
+
+      <div class="top-actions">
+        <button id="soundButton" class="pill-button" onclick="toggleSound()" title="Звуки игры">🔈 Звук</button>
+        <div class="player-chip" onclick="showScreen('screenHome')" title="Профиль ученика">
+          <span id="headerAvatar">🧒</span>
+          <span>
+            <small>Игрок</small>
+            <strong id="headerPlayerName">Гость</strong>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-card">
+
+      <section id="screenWelcome" class="screen active welcome-screen">
+        <div class="welcome-layout">
+          <div class="welcome-copy">
+            <span class="eyebrow">Добро пожаловать</span>
+            <h1>Путешествие в страну полезной тарелки</h1>
+            <p>Привет! Я Витаминка 🥕. Вместе мы будем играть, отвечать на вопросы, собирать обед и получать звёзды за полезные решения.</p>
+            <div class="welcome-steps" aria-label="Правила игры">
+              <div><span>1</span><strong>Выбери аватар</strong><small>Ребёнок сразу понимает, что это его профиль.</small></div>
+              <div><span>2</span><strong>Пройди уровень</strong><small>Вопросы короткие, а после ответа есть объяснение.</small></div>
+              <div><span>3</span><strong>Получай награды</strong><small>Звёзды, значки и сертификат помогают сохранить интерес.</small></div>
+            </div>
+            <div class="button-row wrap">
+              <button class="primary-big" onclick="showScreen('screenHome')">🌟 Начать путешествие</button>
+              <button class="secondary-btn" onclick="showScreen('screenLevels')">🎮 Сразу к игре</button>
+            </div>
+          </div>
+          <div class="welcome-mascot" aria-hidden="true">
+            <div class="mascot-bubble">Я подскажу, если будет сложно!</div>
+            <div class="big-mascot">🥕</div>
+            <div class="mini-orbits"><span>🍎</span><span>💧</span><span>🥦</span><span>⭐</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenHome" class="screen home-screen">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="badge-line">🌟 Детская версия для ВКР · автономный запуск</div>
+            <h1>Помоги Витаминке собрать полезные привычки!</h1>
+            <p class="hero-text">Короткая игра объясняет детям, зачем нужны вода, завтрак, овощи, белки и движение. Всё работает прямо в браузере: вопросы, прогресс, миссии и кабинет учителя.</p>
+
+            <div class="profile-panel">
+              <div class="mascot-card">
+                <div class="mascot" aria-hidden="true">🥕</div>
+                <div>
+                  <strong>Привет! Я Витаминка.</strong>
+                  <p id="mascotPhrase">Введи имя, выбери аватар и начни первую миссию.</p>
+                </div>
+              </div>
+
+              <label class="input-label" for="playerNameInput">Как тебя зовут?</label>
+              <div class="name-row">
+                <input id="playerNameInput" type="text" maxlength="20" placeholder="Например: Алина" autocomplete="off" />
+                <button onclick="savePlayerName()">Сохранить</button>
+              </div>
+
+              <div class="avatar-picker" aria-label="Выбор аватара">
+                <button onclick="chooseAvatar('🧒')">🧒</button>
+                <button onclick="chooseAvatar('👧')">👧</button>
+                <button onclick="chooseAvatar('👦')">👦</button>
+                <button onclick="chooseAvatar('🦊')">🦊</button>
+                <button onclick="chooseAvatar('🐼')">🐼</button>
+                <button onclick="chooseAvatar('🐰')">🐰</button>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button class="primary-big" onclick="showScreen('screenLevels')">🚀 Начать игру</button>
+              <button class="secondary-btn" onclick="showScreen('screenTheory')">📚 Изучить правила</button>
+            </div>
+          </div>
+
+          <aside class="dashboard-card" aria-label="Быстрая сводка">
+            <div class="dashboard-top">
+              <span>Сегодняшняя миссия</span>
+              <strong id="missionDateLabel">сегодня</strong>
+            </div>
+            <div id="missionList" class="mission-list"></div>
+            <div class="mission-progress">
+              <div class="mission-progress-text"><span>Готовность миссии</span><strong id="missionProgressText">0%</strong></div>
+              <div class="progress-track"><span id="missionProgressFill"></span></div>
+            </div>
+            <button class="wide secondary-btn" onclick="resetTodayMission()">Обновить миссию</button>
+          </aside>
+        </div>
+
+        <div class="quick-cards">
+          <button class="quick-card" onclick="showScreen('screenLevels')"><span>🎮</span><strong>Игровые уровни</strong><small>простые вопросы и объяснения</small></button>
+          <button class="quick-card" onclick="showScreen('screenPlate')"><span>🍽️</span><strong>Собери тарелку</strong><small>мини-тренажёр выбора продуктов</small></button>
+          <button class="quick-card" onclick="showScreen('screenAlphabet')"><span>🔤</span><strong>Азбука здоровья</strong><small>короткие статьи для детей</small></button>
+          <button class="quick-card" onclick="showScreen('screenProgress')"><span>🏅</span><strong>Мои награды</strong><small>звёзды, значки и попытки</small></button>
+        </div>
+      </section>
+
+      <section id="screenLevels" class="screen">
+        <div class="screen-heading centered">
+          <span class="eyebrow">Игровой модуль</span>
+          <h2>Выбери уровень приключения</h2>
+          <p>Каждый уровень длится недолго, поэтому ребёнок не устаёт. После ответа сразу показывается понятное объяснение.</p>
+        </div>
+
+
+        <div class="rules-strip" aria-label="Как играть">
+          <div><span>💡</span><strong>Подсказка</strong><small>Можно открыть один совет перед ответом.</small></div>
+          <div><span>✅</span><strong>Объяснение</strong><small>После ответа ребёнок видит, почему так правильно.</small></div>
+          <div><span>⭐</span><strong>Звёзды</strong><small>Итог зависит от процента правильных ответов.</small></div>
+          <div><span>🏆</span><strong>Сертификат</strong><small>После игры можно скачать результат.</small></div>
+        </div>
+
+        <div class="level-map">
+          <button class="level-card easy" onclick="startGame(1)">
+            <span class="level-icon">🍎</span>
+            <small>Уровень 1</small>
+            <strong>Юный помощник</strong>
+            <p>Вода, завтрак, овощи и простые привычки.</p>
+            <em>10 вопросов</em>
+          </button>
+          <button class="level-card medium" onclick="startGame(2)">
+            <span class="level-icon">🥦</span>
+            <small>Уровень 2</small>
+            <strong>Знаток тарелки</strong>
+            <p>Группы продуктов, сахар, перекусы и режим.</p>
+            <em>10 вопросов</em>
+          </button>
+          <button class="level-card hard" onclick="startGame(3)">
+            <span class="level-icon">🥑</span>
+            <small>Уровень 3</small>
+            <strong>Эксперт выбора</strong>
+            <p>Состав, баланс, осознанные решения.</p>
+            <em>10 вопросов</em>
+          </button>
+          <button class="level-card all" onclick="startGame('all')">
+            <span class="level-icon">🌈</span>
+            <small>Все уровни</small>
+            <strong>Большой квест</strong>
+            <p>Смешанные задания для полной демонстрации.</p>
+            <em>15 вопросов</em>
+          </button>
+        </div>
+
+        <div class="button-row center"><button class="secondary-btn" onclick="showScreen('screenHome')">← На главную</button></div>
+      </section>
+
+      <section id="screenGame" class="screen game-screen">
+        <div class="game-topline">
+          <div><small>Уровень</small><strong id="gameLevelLabel">1</strong></div>
+          <div><small>Счёт</small><strong id="gameScoreLabel">0</strong></div>
+          <div><small>Серия</small><strong id="gameStreakLabel">0</strong></div>
+          <div><small>Вопрос</small><strong id="gameQuestionCounter">1/8</strong></div>
+        </div>
+        <div class="progress-track game-progress"><span id="gameProgressFill"></span></div>
+
+        <article class="question-card">
+          <div class="question-meta">
+            <span id="questionCategory">Полезная привычка</span>
+            <button id="hintButton" class="hint-button" onclick="showQuestionHint()">💡 Подсказка</button>
+          </div>
+          <div id="questionEmoji" class="question-emoji">🍎</div>
+          <h2 id="questionText">Вопрос</h2>
+          <p id="questionHint" class="question-hint hidden">Подсказка появится здесь.</p>
+          <div id="answersBox" class="answers-box"></div>
+          <div id="feedbackBox" class="feedback-box hidden"></div>
+          <button id="nextQuestionButton" class="primary-big hidden" onclick="nextQuestion()">Следующий вопрос →</button>
+        </article>
+      </section>
+
+      <section id="screenFinish" class="screen finish-screen">
+        <div class="finish-card">
+          <div id="finishEmoji" class="finish-emoji">🏆</div>
+          <span class="eyebrow">Итог игры</span>
+          <h2 id="finishTitle">Миссия завершена!</h2>
+          <p id="finishText">Результат появится здесь.</p>
+          <div id="starsBox" class="stars-box" aria-label="Звёзды за игру"></div>
+          <div id="newBadgesBox" class="new-badges-box"></div>
+          <div class="certificate-card" id="certificateCard">
+            <small>Сертификат участника</small>
+            <strong id="certificateName">Гость</strong>
+            <span id="certificateResult">успешно прошёл обучающую игру по здоровому питанию</span>
+            <div class="certificate-details">
+              <div><small>Уровень</small><b id="certificateLevel">—</b></div>
+              <div><small>Результат</small><b id="certificateScore">—</b></div>
+              <div><small>Звёзды</small><b id="certificateStars">—</b></div>
+              <div><small>Дата</small><b id="certificateDate">—</b></div>
+            </div>
+          </div>
+          <div class="button-row center wrap">
+            <button onclick="startGame(selectedLevel)">🔁 Повторить</button>
+            <button class="secondary-btn" onclick="downloadCertificate()">⬇️ Скачать результат</button>
+            <button class="secondary-btn" onclick="showScreen('screenProgress')">🏅 Прогресс</button>
+            <button class="secondary-btn" onclick="showScreen('screenHome')">🏠 Главная</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenTheory" class="screen theory-screen">
+        <div class="screen-heading">
+          <span class="eyebrow">Учебный материал</span>
+          <h2>Правила, которые легко запомнить</h2>
+          <p>Тексты написаны коротко и без сложных терминов. Их можно использовать как обучающий раздел перед игрой.</p>
+        </div>
+
+        <div class="rule-grid">
+          <div class="rule-card"><span>💧</span><strong>Вода каждый день</strong><p>Для обычного питья лучше выбирать воду, а сладкие напитки оставлять для редких случаев.</p></div>
+          <div class="rule-card"><span>🥣</span><strong>Завтрак даёт старт</strong><p>Полезный завтрак помогает быть бодрее и внимательнее на уроках.</p></div>
+          <div class="rule-card"><span>🥦</span><strong>Овощи и фрукты</strong><p>Они добавляют витамины, клетчатку и делают тарелку яркой.</p></div>
+          <div class="rule-card"><span>🥚</span><strong>Белок помогает расти</strong><p>Яйца, рыба, мясо, творог и бобовые поддерживают рост и мышцы.</p></div>
+          <div class="rule-card"><span>🌾</span><strong>Крупы дают энергию</strong><p>Каши, хлеб из цельного зерна и гарниры помогают дольше не чувствовать голод.</p></div>
+          <div class="rule-card"><span>🏃</span><strong>Движение важно</strong><p>Питание, сон и прогулки работают вместе: так организму легче быть сильным.</p></div>
+        </div>
+
+        <div class="button-row"><button onclick="showScreen('screenPlate')">Попробовать тренажёр тарелки</button><button class="secondary-btn" onclick="showScreen('screenHome')">Назад</button></div>
+      </section>
+
+      <section id="screenPlate" class="screen plate-screen">
+        <div class="screen-heading centered">
+          <span class="eyebrow">Мини-тренажёр</span>
+          <h2>Собери полезную тарелку</h2>
+          <p>Нажимай на продукты. Система подскажет, хватает ли овощей, белка, гарнира и напитка.</p>
+        </div>
+
+        <div class="plate-layout">
+          <div class="plate-board">
+            <div class="plate-circle">
+              <div id="plateVegetables" class="plate-zone vegetables">Овощи<br><strong>0</strong></div>
+              <div id="plateProtein" class="plate-zone protein">Белок<br><strong>0</strong></div>
+              <div id="plateGrain" class="plate-zone grain">Гарнир<br><strong>0</strong></div>
+              <div id="plateDrink" class="plate-zone drink">Напиток<br><strong>0</strong></div>
+            </div>
+            <div id="plateMessage" class="plate-message">Выбери продукты для обеда.</div>
+          </div>
+          <div class="food-bank" id="foodBank"></div>
+        </div>
+
+        <div class="button-row center wrap">
+          <button onclick="checkPlate()">Проверить тарелку</button>
+          <button class="secondary-btn" onclick="clearPlate()">Очистить</button>
+          <button class="secondary-btn" onclick="showScreen('screenTheory')">К теории</button>
+        </div>
+      </section>
+
+      <section id="screenAlphabet" class="screen alphabet-screen">
+        <div class="screen-heading">
+          <span class="eyebrow">Азбука здоровья</span>
+          <h2>Короткие статьи по буквам</h2>
+          <p>Раздел подходит детям: маленький текст, понятные факты и отметка «прочитано».</p>
+        </div>
+        <div id="alphabetNav" class="alphabet-nav"></div>
+        <article id="articleBox" class="article-box">
+          <div class="article-placeholder">Выбери букву, чтобы открыть статью.</div>
+        </article>
+        <div class="button-row wrap">
+          <button onclick="markArticleRead()">✅ Отметить прочитанным</button>
+          <button class="secondary-btn" onclick="showReadArticles()">👀 Что уже прочитано?</button>
+          <button class="secondary-btn" onclick="showScreen('screenHome')">Назад</button>
+        </div>
+      </section>
+
+      <section id="screenProgress" class="screen progress-screen">
+        <div class="screen-heading">
+          <span class="eyebrow">Личный кабинет ученика</span>
+          <h2>Мой прогресс</h2>
+          <p>Здесь ребёнок видит достижения, а учитель может показать, что результат сохраняется локально.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span>Лучший счёт</span><strong id="bestScoreLabel">0</strong></div>
+          <div class="stat-card"><span>Игр сыграно</span><strong id="gamesPlayedLabel">0</strong></div>
+          <div class="stat-card"><span>Правильных ответов</span><strong id="totalCorrectLabel">0</strong></div>
+          <div class="stat-card"><span>Средний результат</span><strong id="avgPercentLabel">0%</strong></div>
+        </div>
+
+        <h3 class="subheading">Мои значки</h3>
+        <div id="badgesList" class="badges-list"></div>
+
+        <h3 class="subheading">Последние попытки</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Дата</th><th>Уровень</th><th>Счёт</th><th>Верно</th><th>Звёзды</th></tr></thead>
+            <tbody id="attemptsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="button-row wrap">
+          <button class="danger-btn" onclick="resetProgress()">Сбросить прогресс</button>
+          <button class="secondary-btn" onclick="showScreen('screenHome')">Назад</button>
+        </div>
+      </section>
+
+      <section id="screenTeacher" class="screen teacher-screen">
+        <div class="screen-heading">
+          <span class="eyebrow">Кабинет учителя</span>
+          <h2>Управление заданиями и результатами</h2>
+          <p>Демонстрационная авторизация нужна для ВКР-показа. В промышленной версии пароль должен проверяться на сервере.</p>
+        </div>
+
+        <div id="teacherLoginBox" class="teacher-login">
+          <div>
+            <h3>Вход для учителя</h3>
+            <p>Данные для входа указаны в файле <strong>README_ДЛЯ_ЗАПУСКА.txt</strong>. Пароль не выводится в интерфейсе.</p>
+          </div>
+          <div class="login-row">
+            <input id="teacherPasswordInput" type="password" placeholder="Введите пароль" autocomplete="current-password" />
+            <button onclick="loginTeacher()">Войти</button>
+          </div>
+        </div>
+
+        <div id="teacherContent" class="teacher-content hidden">
+          <div id="teacherStorageStatus" class="status-note">Проверяем режим хранения...</div>
+
+          <div class="teacher-grid">
+            <form class="teacher-form" onsubmit="event.preventDefault(); addTeacherTask();">
+              <h3>Добавить вопрос</h3>
+              <p>Вопрос сразу появится в игре и сохранится в браузере. Если Firebase подключён, задание дополнительно отправится в облако.</p>
+              <div class="form-grid">
+                <label>Уровень<select id="taskLevel"><option value="1">Уровень 1</option><option value="2">Уровень 2</option><option value="3">Уровень 3</option></select></label>
+                <label>Эмодзи<input id="taskEmoji" maxlength="4" value="🥗" /></label>
+                <label class="full">Вопрос<input id="taskText" placeholder="Например: Что лучше пить каждый день?" /></label>
+                <label>Ответ 1<input id="taskAnswer1" placeholder="Вода" /></label>
+                <label>Ответ 2<input id="taskAnswer2" placeholder="Газировка" /></label>
+                <label>Ответ 3<input id="taskAnswer3" placeholder="Можно оставить пустым" /></label>
+                <label>Правильный ответ<select id="taskCorrect"><option value="0">Ответ 1</option><option value="1">Ответ 2</option><option value="2">Ответ 3</option></select></label>
+                <label class="full">Пояснение<input id="taskInfo" placeholder="Почему это полезно?" /></label>
+              </div>
+              <button type="submit">Сохранить вопрос</button>
+            </form>
+
+            <div class="teacher-summary">
+              <div class="stat-card"><span>Попыток</span><strong id="teacherTotalGames">0</strong></div>
+              <div class="stat-card"><span>Лучший счёт</span><strong id="teacherBestScore">0</strong></div>
+              <div class="stat-card"><span>Средний %</span><strong id="teacherAvgPercent">0%</strong></div>
+              <div class="stat-card"><span>Вопросов учителя</span><strong id="teacherTasksCount">0</strong></div>
+            </div>
+          </div>
+
+          <div class="teacher-actions button-row wrap">
+            <button onclick="renderTeacherPanel()">Обновить</button>
+            <button onclick="exportTeacherCSV()">Скачать CSV</button>
+            <button class="secondary-btn" onclick="loadDemoTeacherResults()">Загрузить демо-результаты</button>
+            <button class="secondary-btn" onclick="printTeacherReport()">Печать отчёта</button>
+            <button class="danger-btn" onclick="clearTeacherResults()">Очистить результаты</button>
+            <button class="secondary-btn" onclick="showScreen('screenHome')">На главную</button>
+          </div>
+
+          <h3 class="subheading">Результаты учеников</h3>
+          <div class="table-wrap">
+            <table class="data-table teacher-table">
+              <thead><tr><th>№</th><th>Ученик</th><th>Уровень</th><th>Счёт</th><th>Верно</th><th>%</th><th>Дата</th></tr></thead>
+              <tbody id="teacherResultsBody"></tbody>
+            </table>
+          </div>
+
+          <h3 class="subheading">Локальные задания учителя</h3>
+          <div id="teacherTasksList" class="teacher-tasks-list"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer-note">
+      <span>Демо-версия работает без сервера и интернета.</span>
+    </footer>
+  </div>
+
+
+  <div id="modalRoot" class="modal-root hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-icon" id="modalIcon">⚠️</div>
+      <h3 id="modalTitle">Подтвердите действие</h3>
+      <p id="modalText">Это действие нельзя отменить.</p>
+      <div class="button-row center wrap">
+        <button id="modalConfirmButton" class="danger-btn">Да, выполнить</button>
+        <button id="modalCancelButton" class="secondary-btn">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="firebase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
